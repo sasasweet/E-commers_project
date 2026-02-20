@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}قائمة المنتجات{% endblock %}
+
+{% block content %}
+<style>
+    /* هيدر الصفحة بتدرج الزمردي */
+    .product-header {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        color: white;
+        padding: 60px 0;
+        border-radius: 0 0 50px 50px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 20px rgba(17, 153, 142, 0.2);
+    }
+
+    .product-card {
+        border: none !important;
+        border-radius: 25px !important;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        background: #ffffff;
+        overflow: hidden;
+    }
+
+    .product-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+    }
+
+    .price-tag {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #11998e;
+    }
+
+    /* تحسين شكل شريط البحث */
+    .search-box {
+        border-radius: 50px;
+        padding-right: 25px;
+        border: 2px solid #e2e8f0;
+        transition: 0.3s;
+    }
+
+    .search-box:focus {
+        border-color: #11998e;
+        box-shadow: 0 0 0 0.25rem rgba(17, 153, 142, 0.1);
+    }
+
+    .btn-details {
+        border-radius: 12px;
+        background-color: #f0fdf4;
+        color: #11998e;
+        border: 1px solid #11998e;
+        font-weight: 600;
+    }
+
+    .btn-buy {
+        border-radius: 12px;
+        background-color: #11998e;
+        border: none;
+        color: white;
+        font-weight: 600;
+    }
+
+    .btn-buy:hover {
+        background-color: #0d7a71;
+        color: white;
+    }
+</style>
+
+<div class="product-header text-center">
+    <h1 class="display-5 fw-bold">منتجاتنا الرائعة</h1>
+    <p class="lead opacity-75">اكتشف أفضل الخيارات المختارة لك بعناية</p>
+</div>
+
+<div class="container mb-5">
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <form action="" method="GET" class="d-flex gap-2">
+                <input type="text" name="search" class="form-control form-control-lg search-box" placeholder="ابحث عن اسم المنتج..." value="{{ request.GET.search }}">
+                <button class="btn btn-dark rounded-pill px-4" type="submit">
+                    <i class="bi bi-search"></i> بحث
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for product in prod %}
+        <div class="col-md-4 col-lg-3">
+            <div class="card product-card shadow-sm h-100">
+                <div style="height: 220px; overflow: hidden; position: relative;">
+                    <img src="{{ product.image }}" class="w-100 h-100" style="object-fit: cover;" alt="{{ product.name }}">
+                </div>
+
+                <div class="card-body text-center d-flex flex-column">
+                    <h5 class="card-title fw-bold text-dark mb-2">{{ product.name }}</h5>
+                    
+                    <div class="mb-4 mt-auto">
+                        <span class="price-tag">{{ product.price|floatformat:2 }} ر.س</span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'details' product.id %}" class="btn btn-details w-100 py-2">
+                            التفاصيل
+                        </a>
+                        <a href="{% url 'add_to_cart' %}" class="btn btn-buy w-100 py-2">
+                            <i class="bi bi-cart-plus"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="mb-3">
+                <i class="bi bi-search text-muted" style="font-size: 4rem;"></i>
+            </div>
+            <h3 class="text-muted">لم نجد أي منتجات تطابق بحثك.</h3>
+            <a href="{% url 'list' %}" class="btn btn-primary mt-3 rounded-pill">عرض كل المنتجات</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

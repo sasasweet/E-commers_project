@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    
+    <title>{% block title %}نظام التجارة الإلكترونية{% endblock %}</title>
+
+    <style>
+        /* تطبيق الخط على كل الموقع بشكل إجباري */
+        body, html, .navbar-brand, .nav-link, h1, h2, h3, h4, h5, h6, .btn {
+            font-family: 'Tajawal', sans-serif !important;
+        }
+        
+        /* تحسين المسافات لأنك تستخدم لغة عربية */
+        .ms-auto {
+            margin-right: auto !important;
+            margin-left: 0 !important;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+    
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="/">
+                    <i class="bi bi-briefcase-fill"></i> نظام التجارة الإلكترونية
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0"> <li class="nav-item">
+                            <a class="nav-link px-3 active" href="/">الرئيسية</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#">من نحن</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#">اتصل بنا</a>
+                        </li>
+                    </ul>
+                    
+                    <div class="d-flex align-items-center">
+                        <a href="#" class="text-dark position-relative me-4">
+                            <i class="bi bi-cart3 fs-4"></i>
+                            <span id="cart-counter" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                {{request.session.cart_count|default:0}}
+                            </span>
+                        </a>
+                        <a href="#" class="btn btn-primary rounded-pill px-4 ms-2">تسجيل الدخول</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="bg-white border-top py-4 mt-auto">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <small class="text-muted">© 2026 جميع الحقوق محفوظة لمتجرك</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted small text-decoration-none">الدعم الفني</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>ٍ

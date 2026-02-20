@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}الفئات{% endblock %}
+
+{% block content %}
+<style>
+    /* تطبيق الخط على كل شيء بلا استثناء */
+    * :not(i) { 
+        font-family: 'Tajawal', sans-serif !important; 
+    }
+
+    :root {
+        --primary-color: #1a97d1; 
+        /* لون هيدر جديد (كحلي ملكي غامق) ليبرز اللون الليموني */
+        --header-gradient: linear-gradient(135deg, #791162 0%, #ce254f 100%);
+        --bg-light: #f8fafc;
+    }
+
+    .category-header {
+        background: var(--header-bg) !important;
+        /* تقليل الطول من 100px إلى 40px ليصبح نحيفاً */
+        padding: 20px 0 !important; 
+        margin-bottom: 60px !important;
+        border-bottom: 4px solid var(--primary-color) !important;
+        color: rgb(52, 145, 182) !important;
+        text-align: center;
+    }
+
+    .category-header h1 {
+        font-weight: 800 !important;
+        font-size: 3.5rem !important;
+        letter-spacing: -1px;
+    }
+
+    .category-header p {
+        color: var(--primary-color) !important;
+        font-size: 1.2rem !important;
+        opacity: 0.9;
+    }
+.category-card {
+    background: rgba(255, 255, 255, 0.7) !important; /* شفافية */
+    backdrop-filter: blur(10px) !important; /* تغبيش الخلفية */
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 20px !important;
+    padding: 30px !important;
+    transition: 0.3s ease-in-out !important;
+}
+
+.category-card:hover {
+    background: rgba(255, 255, 255, 0.9) !important;
+    transform: scale(1.05) !important;
+    border: 1px solid var(--primary-color) !important;
+}
+
+    .category-icon-circle {
+        width: 80px;
+        height: 80px;
+        background: var(--primary-color) !important;
+        color: #496ab8 !important;
+        border-radius: 22px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: -80px auto 25px !important;
+        font-size: 2rem;
+        font-weight: 800 !important;
+        box-shadow: 0 8px 20px rgba(4, 43, 66, 0.4) !important;
+    }
+
+    .btn-custom {
+        background: #531dd1 !important;
+        color: white !important;
+        border-radius: 15px !important;
+        padding: 12px !important;
+        font-weight: 700 !important;
+        border: 2px solid #0f172a !important;
+        transition: 0.3s !important;
+    }
+
+    .btn-custom:hover {
+        background: transparent !important;
+        color: #0f172a !important;
+    }
+</style>
+
+<div class="category-header text-center">
+    <h1 class="display-4 fw-bold">استكشف أقسامنا</h1>
+    <p class="lead opacity-75">تصفح المنتجات حسب الفئة المختارة</p>
+</div>
+    <h1 class="text-center ">{{request.session.m}}</h1>
+     <h1 class="text-center ">{{request.session.price}}</h1>
+      <h1 class="text-center ">{{request.session.value}}</h1>
+     <h1 class="text-center ">{{request.COOKIES.user}}</h1>
+<div class="container">
+    <div class="row g-4 justify-content-center">
+        {% for category in cat %}
+        <div class="col-md-4 col-lg-3">
+            <div class="card category-card shadow-sm p-4 text-center h-100">
+                <div class="category-icon-circle shadow-sm">
+                    <span class="fw-bold">{{ category.name|slice:":1" }}</span> 
+                </div>
+                
+                <h4 class="card-title fw-bold mb-3 text-dark">{{ category.name }}</h4>
+                
+                <p class="text-muted small mb-4">اكتشف أفضل العروض في قسم {{ category.name }}</p>
+                
+                <div class="mt-auto">
+                    <a href="{% url 'list' %}?category_id={{ category.id }}" class="btn btn-primary btn-custom w-100">
+                        تصفح الآن
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
